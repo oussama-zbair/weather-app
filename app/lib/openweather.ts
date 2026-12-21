@@ -53,6 +53,9 @@ async function owm<T>(path: string, query: Record<string, string | number>): Pro
   } catch {
     throw new ApiError('Weather provider is unreachable.', 502);
   }
+  if (res.status === 401) {
+    throw new ApiError('OpenWeather rejected the API key. Check OPENWEATHER_API_KEY.', 500);
+  }
   if (!res.ok) {
     throw new ApiError('Weather provider returned an error.', res.status === 404 ? 404 : 502);
   }

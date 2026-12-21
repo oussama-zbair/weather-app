@@ -28,17 +28,22 @@ export default function SearchBar({ loading, onSubmit, onSelect, onLocate }: Sea
       setSuggestions([]);
       return;
     }
-    const controller = new AbortController();
-    fetch(`/api/geocode?q=${encodeURIComponent(q)}&limit=5`, { signal: controller.signal })
+    // Ignore stale responses instead of aborting. Aborting can surface as an
+    // unhandled rejection when a browser extension wraps window.fetch.
+    let cancelled = false;
+    fetch(`/api/geocode?q=${encodeURIComponent(q)}&limit=5`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data: Suggestion[]) => {
+        if (cancelled) return;
         setSuggestions(Array.isArray(data) ? data : []);
         setActive(-1);
       })
       .catch(() => {
-        /* aborted or offline: keep the current list */
+        /* offline: keep the current list */
       });
-    return () => controller.abort();
+    return () => {
+      cancelled = true;
+    };
   }, [debounced]);
 
   useEffect(() => {

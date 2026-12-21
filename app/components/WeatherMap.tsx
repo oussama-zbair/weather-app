@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Map, { Marker, NavigationControl, Popup } from "react-map-gl";
 import { MapPin } from "lucide-react";
-import { useTheme } from "next-themes";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { formatTemp, getCountryFlagEmoji } from "../lib/units";
 import type { TempUnit } from "../types/weather";
@@ -30,13 +29,30 @@ export default function WeatherMap({
   weatherIcon,
   onMapClick,
 }: WeatherMapProps) {
-  const { resolvedTheme } = useTheme();
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
   const [viewState, setViewState] = useState({ latitude, longitude, zoom: 9 });
 
   useEffect(() => {
     setViewState((prev) => ({ ...prev, latitude, longitude }));
   }, [latitude, longitude]);
+
+  // Ad blockers and some extensions block Mapbox's telemetry request. The map
+  // still works, so keep that harmless failure out of the dev error overlay.
+  useEffect(() => {
+    const onRejection = (e: PromiseRejectionEvent) => {
+      const reason = e.reason;
+      if (
+        reason instanceof TypeError &&
+        reason.message === "Failed to fetch" &&
+        reason.stack?.includes("mapbox-gl")
+      ) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    };
+    window.addEventListener("unhandledrejection", onRejection, true);
+    return () => window.removeEventListener("unhandledrejection", onRejection, true);
+  }, []);
 
   if (!token) {
     return (
@@ -51,11 +67,7 @@ export default function WeatherMap({
       <Map
         {...viewState}
         onMove={(evt) => setViewState(evt.viewState)}
-        mapStyle={
-          resolvedTheme === "dark"
-            ? "mapbox://styles/mapbox/dark-v11"
-            : "mapbox://styles/mapbox/streets-v12"
-        }
+        mapStyle="mapbox://styles/mapbox/streets-v12"
         mapboxAccessToken={token}
         onClick={(e) => onMapClick?.(e.lngLat.lat, e.lngLat.lng)}
       >

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { CloudSun } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Footer } from "@/components/footer";
 import SceneBackground from "./components/SceneBackground";
 import SearchBar from "./components/SearchBar";
@@ -84,7 +83,6 @@ export default function Home() {
           </div>
           <div className="ml-auto flex items-center gap-2">
             <UnitToggle value={tempUnit} onChange={setTempUnit} />
-            <ThemeToggle />
           </div>
         </div>
       </header>

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { formatLocalTime, toUnit } from "../lib/units";
+import { formatLocalTime, formatTemp, toUnit } from "../lib/units";
 import type { TempUnit, WeatherData } from "../types/weather";
 
 interface HourlyForecastProps {
@@ -24,11 +24,35 @@ export default function HourlyForecast({ data, timezone, tempUnit }: HourlyForec
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="glass p-6"
+      className="glass p-6 max-md:p-4"
       aria-label="Next 24 hours"
     >
-      <h2 className="text-lg font-semibold">Next 24 hours</h2>
-      <div className="mt-4 h-[220px] text-muted-foreground">
+      <h2 className="text-lg font-semibold max-md:text-sm max-md:uppercase max-md:tracking-wide max-md:text-muted-foreground">
+        Next 24 hours
+      </h2>
+
+      {/* Phones: swipeable strip, like the native weather app */}
+      <ul className="-mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-1 md:hidden">
+        {data.map((hour, i) => (
+          <li
+            key={hour.dt}
+            className="flex w-16 shrink-0 snap-start flex-col items-center gap-1 rounded-2xl py-2"
+          >
+            <span className="text-xs font-medium text-muted-foreground">
+              {i === 0 ? "Now" : formatLocalTime(hour.dt, timezone)}
+            </span>
+            <img
+              src={`https://openweathermap.org/img/wn/${hour.weather[0].icon}.png`}
+              alt={hour.weather[0].description}
+              className="h-10 w-10"
+            />
+            <span className="text-base font-semibold">{formatTemp(hour.temp, tempUnit)}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Tablet and desktop: chart */}
+      <div className="mt-4 hidden h-[220px] text-muted-foreground md:block">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData} margin={{ top: 12, right: 12, left: -16, bottom: 0 }}>
             <defs>

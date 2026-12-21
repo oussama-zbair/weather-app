@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { History, Star } from "lucide-react";
@@ -33,7 +33,7 @@ function Row({
   onToggle: () => void;
 }) {
   return (
-    <li className="glass-inner flex items-center justify-between gap-1 pl-3 pr-1">
+    <li className="glass-inner flex shrink-0 items-center justify-between gap-1 pl-3 pr-1 max-lg:glass max-lg:rounded-full">
       <button
         type="button"
         onClick={onSelect}
@@ -66,18 +66,18 @@ export default function Sidebar({ recent, favorites, onSelect, onToggleFavorite 
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
-      className="space-y-4"
+      className="space-y-3 lg:space-y-4"
       aria-label="Saved places"
     >
-      <section className="glass p-5">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
+      <section className={`glass p-5 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:shadow-none max-lg:backdrop-blur-none ${favorites.length === 0 ? "max-lg:hidden" : ""}`}>
+        <h2 className="flex items-center gap-2 text-sm font-semibold max-lg:sr-only">
           <Star className="h-4 w-4 text-yellow-400" />
           Favorites
         </h2>
         {favorites.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">Tap the star on a city to save it here.</p>
+          <p className="mt-3 text-sm text-muted-foreground max-lg:hidden">Tap the star on a city to save it here.</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-2 max-lg:mt-0 max-lg:flex max-lg:gap-2 max-lg:space-y-0 max-lg:overflow-x-auto max-lg:pb-1">
             {favorites.map((f) => (
               <Row
                 key={`${f.name}-${f.countryCode}`}
@@ -92,15 +92,15 @@ export default function Sidebar({ recent, favorites, onSelect, onToggleFavorite 
         )}
       </section>
 
-      <section className="glass p-5">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
+      <section className={`glass p-5 max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:shadow-none max-lg:backdrop-blur-none ${recent.length === 0 ? "max-lg:hidden" : ""}`}>
+        <h2 className="flex items-center gap-2 text-sm font-semibold max-lg:sr-only">
           <History className="h-4 w-4 text-sky-500 dark:text-sky-300" />
           Recent searches
         </h2>
         {recent.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">Your searches will show up here.</p>
+          <p className="mt-3 text-sm text-muted-foreground max-lg:hidden">Your searches will show up here.</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-2 max-lg:mt-0 max-lg:flex max-lg:gap-2 max-lg:space-y-0 max-lg:overflow-x-auto max-lg:pb-1">
             {recent.map((s) => (
               <Row
                 key={`${s.name}-${s.timestamp}`}

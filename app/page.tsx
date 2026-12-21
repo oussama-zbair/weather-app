@@ -70,8 +70,8 @@ export default function Home() {
       <SceneBackground scene={scene} />
 
       <header className="sticky top-0 z-40 border-b border-white/10 bg-black/5 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 md:flex-nowrap">
-          <div className="min-w-0 flex-1 basis-full md:basis-auto">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 md:gap-3 md:px-4 md:py-3">
+          <div className="min-w-0 flex-1">
             <SearchBar
               loading={loading}
               onSubmit={searchByName}
@@ -81,13 +81,13 @@ export default function Home() {
               onLocate={locateMe}
             />
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <UnitToggle value={tempUnit} onChange={setTempUnit} />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main className="mx-auto max-w-7xl px-4 py-6 max-md:py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         {error && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
@@ -99,8 +99,8 @@ export default function Home() {
           </motion.div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="min-w-0 space-y-6">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
+          <div className="min-w-0 space-y-5 lg:space-y-6">
             {location && weather ? (
               <>
                 <HeroCard
@@ -129,8 +129,10 @@ export default function Home() {
                   />
                 )}
                 <section aria-label="5-day forecast">
-                  <h2 className="mb-3 text-lg font-semibold">5-day forecast</h2>
-                  <ul className="grid grid-cols-2 gap-3 md:grid-cols-5">
+                  <h2 className="mb-3 text-lg font-semibold max-md:px-1 max-md:text-sm max-md:uppercase max-md:tracking-wide max-md:text-muted-foreground">
+                    5-day forecast
+                  </h2>
+                  <ul className="max-md:glass max-md:divide-y max-md:divide-white/20 max-md:py-1 md:grid md:grid-cols-5 md:gap-3">
                     {weather.daily.slice(0, 5).map((day, index) => (
                       <ForecastCard
                         key={day.dt}
@@ -138,6 +140,8 @@ export default function Home() {
                         timezone={weather.current.timezone}
                         minTemp={day.temp.min}
                         maxTemp={day.temp.max}
+                        weekMin={Math.min(...weather.daily.slice(0, 5).map((d) => d.temp.min))}
+                        weekMax={Math.max(...weather.daily.slice(0, 5).map((d) => d.temp.max))}
                         icon={day.weather[0].icon}
                         description={day.weather[0].description}
                         unit={tempUnit}
@@ -170,7 +174,7 @@ export default function Home() {
             )}
           </div>
 
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <div className="min-w-0 max-lg:order-first lg:sticky lg:top-24 lg:self-start">
             <Sidebar
               recent={recentSearches}
               favorites={favorites}

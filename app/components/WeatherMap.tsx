@@ -63,7 +63,7 @@ export default function WeatherMap({
   }
 
   return (
-    <div className="glass h-[360px] overflow-hidden p-0 md:h-[440px]">
+    <div className="glass h-[300px] overflow-hidden p-0 md:h-[440px]">
       <Map
         {...viewState}
         onMove={(evt) => setViewState(evt.viewState)}

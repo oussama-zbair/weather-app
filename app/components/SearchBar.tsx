@@ -95,7 +95,7 @@ export default function SearchBar({ loading, onSubmit, onSelect, onLocate }: Sea
           aria-expanded={showList}
           aria-controls="city-suggestions"
           aria-autocomplete="list"
-          placeholder="Search for a city..."
+          placeholder="Search city..."
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

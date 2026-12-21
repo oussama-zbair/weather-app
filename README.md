@@ -60,10 +60,13 @@ Follow these steps to run the app locally:
    ```
 
 4. **Add your API keys**:  
-   - Create a `.env.local` file in the root directory:  
+   - If the keys are already set in Vercel, run `vercel env pull .env.local`.
+   - Otherwise create a `.env.local` file in the root directory:  
      ```env
-     NEXT_PUBLIC_WEATHER_API_KEY=your_openweathermap_api_key
-     NEXT_PUBLIC_MAPBOX_API_KEY=your_mapbox_api_key
+     # Server only. Never exposed to the browser.
+     OPENWEATHER_API_KEY=your_openweathermap_api_key
+     # Public by design. Restrict it by URL in the Mapbox dashboard.
+     NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_public_token
      ```
 
 5. **Run the development server**:  

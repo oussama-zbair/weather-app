@@ -2,44 +2,40 @@
 
 import { motion } from "framer-motion";
 import { AlertTriangle } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { format } from "date-fns";
+import { formatLocalDate, formatLocalTime } from "../lib/units";
+import type { WeatherData } from "../types/weather";
 
 interface WeatherAlertsProps {
-  alerts: Array<{
-    event: string;
-    description: string;
-    start: number;
-    end: number;
-  }>;
+  alerts: NonNullable<WeatherData["alerts"]>;
+  timezone: number;
 }
 
-export default function WeatherAlerts({ alerts }: WeatherAlertsProps) {
-  if (!alerts || alerts.length === 0) return null;
+export default function WeatherAlerts({ alerts, timezone }: WeatherAlertsProps) {
+  if (!alerts.length) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    <motion.section
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
+      className="glass border-red-400/50 bg-red-500/15 p-6"
+      role="alert"
     >
-      <Card className="p-6 bg-red-500/10">
-        <div className="flex items-center gap-2 mb-4">
-          <AlertTriangle className="text-red-500" />
-          <h3 className="text-xl font-semibold">Weather Alerts</h3>
-        </div>
-        <div className="space-y-4">
-          {alerts.map((alert, index) => (
-            <div key={index} className="p-4 bg-white/5 rounded-lg">
-              <h4 className="font-medium text-red-500">{alert.event}</h4>
-              <p className="text-sm mt-2">{alert.description}</p>
-              <div className="flex gap-4 mt-2 text-sm text-muted-foreground">
-                <p>From: {format(alert.start * 1000, 'PPp')}</p>
-                <p>To: {format(alert.end * 1000, 'PPp')}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
-    </motion.div>
+      <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <AlertTriangle className="h-5 w-5 text-red-500" />
+        Weather alerts
+      </h2>
+      <ul className="mt-4 space-y-3">
+        {alerts.map((alert, i) => (
+          <li key={i} className="glass-inner p-4">
+            <h3 className="font-semibold text-red-600 dark:text-red-300">{alert.event}</h3>
+            <p className="mt-1 text-sm">{alert.description}</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {formatLocalDate(alert.start, timezone)} {formatLocalTime(alert.start, timezone)} to{" "}
+              {formatLocalDate(alert.end, timezone)} {formatLocalTime(alert.end, timezone)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </motion.section>
   );
 }

@@ -78,7 +78,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: system-ui, Apple Color Emoji, Segoe UI Emoji, sans-serif;
+
 
   }
 }
@@ -97,4 +97,86 @@
 
 .animate-fade-in {
   animation: fadeInScale 0.3s ease-out;
+}
+
+/* Glass surfaces */
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/40 bg-white/40 shadow-lg shadow-black/5 backdrop-blur-xl;
+    @apply dark:border-white/10 dark:bg-slate-900/50 dark:shadow-black/20;
+  }
+  .glass-inner {
+    @apply rounded-xl border border-white/30 bg-white/30 dark:border-white/5 dark:bg-white/5;
+  }
+}
+
+/* Scene effects */
+@keyframes rain-fall {
+  from { transform: translateY(-20vh); }
+  to { transform: translateY(120vh); }
+}
+@keyframes snow-fall {
+  from { transform: translate3d(0, -10vh, 0); }
+  to { transform: translate3d(40px, 110vh, 0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+.fx-rain {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 70px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.55));
+  animation: rain-fall linear infinite;
+}
+.fx-snow {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  animation: snow-fall linear infinite;
+}
+.fx-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: twinkle ease-in-out infinite;
+}
+.fx-sun {
+  position: absolute;
+  top: -8rem;
+  right: -6rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.9) 0%, rgba(253, 230, 138, 0) 70%);
+  animation: sun-pulse 8s ease-in-out infinite;
+}
+
+/* Let our own popup markup style the Mapbox popup */
+.mapboxgl-popup-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.mapboxgl-popup-tip {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-rain,
+  .fx-snow,
+  .fx-star,
+  .fx-sun {
+    animation: none;
+  }
 }

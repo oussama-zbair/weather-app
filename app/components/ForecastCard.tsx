@@ -1,40 +1,50 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { format } from "date-fns";
-import { Card } from "@/components/ui/card";
-import { Droplets, Wind } from "lucide-react";
+import { formatLocalDate, formatLocalWeekday, formatTemp } from "../lib/units";
+import type { TempUnit } from "../types/weather";
 
 interface ForecastCardProps {
   date: number;
+  timezone: number;
   minTemp: number;
   maxTemp: number;
   icon: string;
   description: string;
+  unit: TempUnit;
   index: number;
 }
 
-export default function ForecastCard({ date, minTemp, maxTemp, icon, description, index }: ForecastCardProps) {
+export default function ForecastCard({
+  date,
+  timezone,
+  minTemp,
+  maxTemp,
+  icon,
+  description,
+  unit,
+  index,
+}: ForecastCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    <motion.li
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.4, delay: 0.15 + index * 0.07 }}
+      className="glass p-4 text-center transition-transform hover:-translate-y-1"
     >
-      <Card className="p-4 text-center bg-gradient-to-br from-blue-500/5 to-purple-500/5 hover:from-blue-500/10 hover:to-purple-500/10 transition-colors">
-        <p className="font-medium text-lg">{format(date * 1000, 'EEE')}</p>
-        <p className="text-sm text-muted-foreground">{format(date * 1000, 'MMM d')}</p>
-        <img 
-          src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
-          alt={description}
-          className="w-16 h-16 mx-auto my-2"
-        />
-        <p className="text-sm text-muted-foreground capitalize mb-2">{description}</p>
-        <div className="flex justify-between items-center text-sm font-medium">
-          <span className="text-blue-500">{Math.round(minTemp)}°</span>
-          <span className="text-orange-500">{Math.round(maxTemp)}°</span>
-        </div>
-      </Card>
-    </motion.div>
+      <p className="font-semibold">{formatLocalWeekday(date, timezone)}</p>
+      <p className="text-xs text-muted-foreground">{formatLocalDate(date, timezone)}</p>
+      <img
+        src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
+        alt={description}
+        className="mx-auto my-1 h-14 w-14"
+      />
+      <p className="mb-2 min-h-[2rem] text-xs capitalize text-muted-foreground">{description}</p>
+      <div className="flex items-center justify-center gap-2 text-sm font-semibold">
+        <span className="text-sky-500 dark:text-sky-300" aria-label="Low">{formatTemp(minTemp, unit)}</span>
+        <span className="text-muted-foreground">/</span>
+        <span className="text-orange-500 dark:text-orange-300" aria-label="High">{formatTemp(maxTemp, unit)}</span>
+      </div>
+    </motion.li>
   );
 }

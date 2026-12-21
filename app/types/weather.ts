@@ -1,5 +1,13 @@
+export interface WeatherCondition {
+  main: string;
+  description: string;
+  icon: string;
+}
+
 export interface WeatherData {
   current: {
+    dt: number;
+    timezone: number;
     temp: number;
     humidity: number;
     wind_speed: number;
@@ -7,10 +15,7 @@ export interface WeatherData {
     pressure: number;
     sunrise: number;
     sunset: number;
-    weather: Array<{
-      description: string;
-      icon: string;
-    }>;
+    weather: WeatherCondition[];
   };
   daily: Array<{
     dt: number;
@@ -21,18 +26,12 @@ export interface WeatherData {
     };
     humidity: number;
     wind_speed: number;
-    weather: Array<{
-      description: string;
-      icon: string;
-    }>;
+    weather: WeatherCondition[];
   }>;
   hourly?: Array<{
     dt: number;
     temp: number;
-    weather: Array<{
-      description: string;
-      icon: string;
-    }>;
+    weather: WeatherCondition[];
   }>;
   alerts?: Array<{
     event: string;
@@ -65,6 +64,8 @@ export interface RecentSearch {
   lat: number;
   lon: number;
   timestamp: number;
+  country?: string;
+  countryCode?: string;
 }
 
 export interface FavoriteLocation {
@@ -74,3 +75,13 @@ export interface FavoriteLocation {
   country?: string;
   countryCode?: string;
 }
+
+export interface Suggestion {
+  name: string;
+  country: string;
+  state?: string;
+  lat: number;
+  lon: number;
+}
+
+export type TempUnit = 'C' | 'F';
